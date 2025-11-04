@@ -36,7 +36,6 @@ public class BufferMensajes {
      * 
      */
     public void imprimirMensajes() {
-        System.out.println("Inicio del volcado de mensajes.");
         
         //Mientras la cola no este vacia.
         while (!this.colaDeMensajes.isEmpty()) {
@@ -44,6 +43,5 @@ public class BufferMensajes {
             System.out.println(this.colaDeMensajes.poll());
         }
         
-        System.out.println("Fin del volcado de mensajes.");
     }
 }

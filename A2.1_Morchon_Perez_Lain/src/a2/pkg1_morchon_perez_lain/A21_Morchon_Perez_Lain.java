@@ -54,7 +54,8 @@ public class A21_Morchon_Perez_Lain {
         //B. Se crea el BufferMensajes.
         BufferMensajes buffer = new BufferMensajes();
         
-        //Instancia de los nuevos filosofos con buffer.
+        /*
+        //B. Instancia de los nuevos filosofos con buffer.
         FilosofosPalillosBuffer f1 = new FilosofosPalillosBuffer (
                 "Descartes", 0, 1, sem, buffer
         );
@@ -70,7 +71,43 @@ public class A21_Morchon_Perez_Lain {
         FilosofosPalillosBuffer f5 = new FilosofosPalillosBuffer (
                 "Hegel", 4, 0, sem, buffer
         );
+        */
         
+        /*
+        //MB1. Instanciacion de filosofos.
+        FilosofosPalillosBufferMB1 f1 = new FilosofosPalillosBufferMB1 (
+                "Descartes", 0, 1, sem, buffer
+        );
+        FilosofosPalillosBufferMB1 f2 = new FilosofosPalillosBufferMB1 (
+                "Socrates", 1, 2, sem, buffer
+        );
+        FilosofosPalillosBufferMB1 f3 = new FilosofosPalillosBufferMB1 (
+                "Platon", 2, 3, sem, buffer
+        );
+        FilosofosPalillosBufferMB1 f4 = new FilosofosPalillosBufferMB1 (
+                "Kant", 3, 4, sem, buffer
+        );
+        FilosofosPalillosBufferMB1 f5 = new FilosofosPalillosBufferMB1 (
+                "Hegel", 4, 0, sem, buffer
+        );
+        */
+        
+        //MB2.
+        FilosofosPalillosBufferMB2 f1 = new FilosofosPalillosBufferMB2 (
+                "Descartes", 0, 1, sem, buffer
+        );
+        FilosofosPalillosBufferMB2 f2 = new FilosofosPalillosBufferMB2 (
+                "Socrates", 1, 2, sem, buffer
+        );
+        FilosofosPalillosBufferMB2 f3 = new FilosofosPalillosBufferMB2 (
+                "Platon", 2, 3, sem, buffer
+        );
+        FilosofosPalillosBufferMB2 f4 = new FilosofosPalillosBufferMB2 (
+                "Kant", 3, 4, sem, buffer
+        );
+        FilosofosPalillosBufferMB2 f5 = new FilosofosPalillosBufferMB2 (
+                "Hegel", 4, 0, sem, buffer
+        );
         
         //El metodo run() de filosofos se ejecuta con start() para que cree los hilos.
         f1.start();

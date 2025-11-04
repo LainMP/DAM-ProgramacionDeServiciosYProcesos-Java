@@ -20,6 +20,7 @@ import java.util.logging.Logger;
  */
 public class FilosofosPalillosPantalla extends Thread {
     String nombre;
+    long tComiendo, tPensando, tEsperando;
     //El filosofo va a recibir un parametro de tipo array de semaforo.
     Semaphore [] sem;
     //Tambien va a tener un array en el que se va a registrar los palillos que usa.
@@ -50,7 +51,7 @@ public class FilosofosPalillosPantalla extends Thread {
             
             //Protegemos el mensaje de fin
             escribir.acquire();
-            System.out.println("El filosofo : " + this.nombre + " termina su jornada.");
+            terminarJornada();
             escribir.release();
         } catch (InterruptedException ex) {
             ex.printStackTrace();
@@ -59,6 +60,7 @@ public class FilosofosPalillosPantalla extends Thread {
     
     public void comer () {
         try {
+            long tIni = System.currentTimeMillis();
             //Protegemos la escritura de -Está hambriento-
             escribir.acquire();
             System.out.println("El filosofo " + this.nombre + " esta hambriento.");
@@ -67,7 +69,9 @@ public class FilosofosPalillosPantalla extends Thread {
             //El filosofo coge los palillos.
             sem[palillos[0]].acquire();
             sem[palillos[1]].acquire();
+            tEsperando += System.currentTimeMillis() - tIni;
             
+            tIni = System.currentTimeMillis();
             //Protegemos el -Está comiendo-
             escribir.acquire();
             System.out.println("El filosofo " + this.nombre + " esta comiendo con los palillos " 
@@ -80,6 +84,8 @@ public class FilosofosPalillosPantalla extends Thread {
             //Protegemos el mensaje de -Ha comido-
             escribir.acquire();
             System.out.println("El filosofo " + this.nombre + " ha comido.");
+            tComiendo += System.currentTimeMillis() - tIni;
+            
             escribir.release();
             
             //Libera los palillos.
@@ -92,6 +98,7 @@ public class FilosofosPalillosPantalla extends Thread {
     
     public void pensar() {
         try {
+            long tIni = System.currentTimeMillis();
             //Protegemos el mensaje de esta pensando
             escribir.acquire();
             System.out.println("El filosofo : " + this.nombre + " esta pensando");
@@ -99,9 +106,19 @@ public class FilosofosPalillosPantalla extends Thread {
             
             //El filosofo dedica 2s para pensar.
             sleep(6000);
+            tPensando += System.currentTimeMillis() - tIni;
         } catch(InterruptedException ex) {
             ex.printStackTrace();
         }
+    }
+    
+    public void terminarJornada(){
+        System.out.println("------------------------------------------------------------------");        
+        System.out.println("El filosofo " + this.nombre + " termina su jornada "  );
+        System.out.println(" Tiempo comiendo -  " + (double)tComiendo/1000 + "s");
+        System.out.println(" Tiempo esperando - " + (double)tEsperando/1000 + "s");
+        System.out.println(" Tiempo pensando - " + (double)tPensando/1000 + "s");
+        System.out.println("------------------------------------------------------------------");
     }
 
 }

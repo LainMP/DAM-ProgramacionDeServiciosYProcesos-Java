@@ -15,6 +15,7 @@ package a2.pkg1_morchon_perez_lain;
  */
 public class Filosofos extends Thread {
     String nombre;
+    long tComiendo, tPensando, tEsperando;
     
     public Filosofos (String nombre){
         this.nombre = nombre;
@@ -25,13 +26,13 @@ public class Filosofos extends Thread {
         System.out.println("El filosofo : " + this.nombre + " empieza su jornada.");
         for (int i = 0; i < 10; i++){
             comer();
-            pensar();        
+            pensar();  
         }    
-        System.out.println("El filosofo : " + this.nombre + " termina su jornada.");
-        
+        terminarJornada();        
     }
     
-    public void comer(){
+    public void comer() {
+        long tIni = System.currentTimeMillis();
         System.out.println("El filosofo : " + this.nombre + " esta comiendo.");
         try{
             //El filosofo dedica 2s para comer.
@@ -39,9 +40,11 @@ public class Filosofos extends Thread {
         }catch(InterruptedException ex){
             ex.printStackTrace();
         }
+        tComiendo += System.currentTimeMillis() - tIni;
     }
     
     public void pensar(){
+        long tIni = System.currentTimeMillis();
         System.out.println("El filosofo : " + this.nombre + " esta pensando");
         try{
             //El filosofo dedica 2s para pensar.
@@ -49,6 +52,15 @@ public class Filosofos extends Thread {
         }catch(InterruptedException ex){
             ex.printStackTrace();
         }
+        tPensando += System.currentTimeMillis() - tIni;
+    }
+    
+    public void terminarJornada(){
+        System.out.println("------------------------------------------------------------------");        
+        System.out.println("El filosofo " + this.nombre + " termina su jornada "  );
+        System.out.println(" Tiempo comiendo -  " + (double)tComiendo/1000 + "s");
+        System.out.println(" Tiempo pensando - " + (double)tPensando/1000 + "s");
+        System.out.println("------------------------------------------------------------------");
     }
 
 }
